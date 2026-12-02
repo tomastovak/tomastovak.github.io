@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圣光二区_圣光二区视频社区_圣光二区游戏内容</title>
+<meta name="description" content="圣光二区是专注游戏视频与社区内容的品牌站点，提供副本攻略、职业解说、版本前瞻、玩家评论与深度解析等具体条目，适合核心玩家与内容创作者浏览。">
+<meta name="keywords" content="游戏视频社区,副本攻略,职业解说,版本前瞻,玩家评论">
+<style>
+:root{
+  --bg:#0f1218;
+  --bg-soft:#151a23;
+  --panel:#1a202b;
+  --panel-2:#212938;
+  --line:#2a3342;
+  --text:#e8edf5;
+  --text-soft:#a7b3c4;
+  --text-dim:#728096;
+  --gold:#e9b949;
+  --gold-soft:#f5d98a;
+  --cyan:#53c8d8;
+  --danger:#e06b6b;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 12px 32px rgba(0,0,0,.35);
+  --header-h:64px;
+  --bar-h:38px;
+  --container:1320px;
+  --font:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:
+    radial-gradient(1200px 600px at 80% -10%,rgba(233,185,73,.10),transparent 60%),
+    radial-gradient(900px 500px at 5% 0%,rgba(83,200,216,.08),transparent 55%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ============ 吸顶区域 ============ */
+.sticky-wrap{position:sticky;top:0;z-index:60}
+.topbar{
+  height:var(--bar-h);
+  background:linear-gradient(90deg,#1b2333,#232e42 55%,#1b2333);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;
+  font-size:13px;color:var(--gold-soft);
+  letter-spacing:.2px;
+}
+.topbar .inner{
+  width:100%;max-width:var(--container);margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;gap:10px;overflow:hidden;
+}
+.topbar .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 3px rgba(233,185,73,.15)}
+.topbar .msgs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .msgs b{color:#fff;font-weight:600}
+.topbar .sep{color:var(--text-dim);margin:0 4px}
+
+.site-header{
+  height:var(--header-h);
+  background:rgba(15,18,24,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;
+}
+.header-inner{
+  width:100%;max-width:var(--container);margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;gap:26px;
+}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand-mark{width:36px;height:36px;flex:none}
+.brand-name{
+  font-size:19px;font-weight:800;letter-spacing:1.5px;
+  background:linear-gradient(100deg,#fff,#f5d98a 60%,#e9b949);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.main-nav{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}
+.main-nav a{
+  padding:7px 13px;border-radius:8px;font-size:14px;color:var(--text-soft);
+  transition:.18s;white-space:nowrap;
+}
+.main-nav a:hover{color:#fff;background:var(--panel-2)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box input{
+  width:180px;height:34px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);padding:0 32px 0 12px;font-size:13px;
+  transition:.2s;font-family:inherit;
+}
+.search-box input::placeholder{color:var(--text-dim)}
+.search-box input:focus{outline:none;border-color:var(--gold);width:210px;background:var(--panel-2)}
+.search-box .ico{position:absolute;right:10px;color:var(--text-dim);pointer-events:none;font-size:13px}
+.btn-gold{
+  background:linear-gradient(100deg,#e9b949,#f5d98a);
+  color:#1a1a1a;font-weight:700;font-size:13px;
+  padding:8px 16px;border-radius:8px;border:none;white-space:nowrap;
+  transition:.2s;
+}
+.btn-gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{
+  background:transparent;border:1px solid var(--line);color:var(--text-soft);
+  font-size:13px;padding:7px 14px;border-radius:8px;transition:.2s;white-space:nowrap;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--text);width:38px;height:34px;font-size:16px;align-items:center;justify-content:center}
+
+/* ============ 首屏 ============ */
+.hero{
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(180deg,rgba(21,26,35,.4),rgba(15,18,24,.96)),
+    radial-gradient(800px 400px at 70% 20%,rgba(233,185,73,.13),transparent 65%);
+}
+.hero-inner{
+  max-width:var(--container);margin:0 auto;padding:56px 20px 48px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:2px;color:var(--gold);
+  border:1px solid rgba(233,185,73,.35);border-radius:999px;
+  padding:4px 12px;margin-bottom:20px;background:rgba(233,185,73,.06);
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+h1{
+  font-size:clamp(34px,4.6vw,56px);
+  line-height:1.15;font-weight:900;letter-spacing:2px;
+  background:linear-gradient(100deg,#ffffff 20%,#f5d98a 60%,#e9b949 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:18px;
+}
+.hero-lead{font-size:15.5px;color:var(--text-soft);max-width:520px;margin-bottom:26px}
+.hero-lead strong{color:var(--gold-soft);font-weight:600}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap}
+.hero-stats .stat b{display:block;font-size:22px;font-weight:800;color:#fff;letter-spacing:.5px}
+.hero-stats .stat span{font-size:12px;color:var(--text-dim);letter-spacing:1px}
+
+.hero-art{position:relative;height:340px;display:flex;align-items:center;justify-content:center}
+.hero-art .ring{position:absolute;border-radius:50%;border:1px solid rgba(233,185,73,.22)}
+.hero-art .r1{width:300px;height:300px;animation:spin 26s linear infinite}
+.hero-art .r2{width:220px;height:220px;border-style:dashed;border-color:rgba(83,200,216,.3);animation:spin 18s linear infinite reverse}
+.hero-art .r3{width:150px;height:150px;border-color:rgba(233,185,73,.45)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-art .core{
+  width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff8e2,#e9b949 45%,#a97a1e 100%);
+  box-shadow:0 0 60px rgba(233,185,73,.55),0 0 120px rgba(233,185,73,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:13px;color:#3a2a05;letter-spacing:2px;text-align:center;line-height:1.2;
+}
+.hero-art .orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.hero-art .od1{top:26px;right:64px}
+.hero-art .od2{bottom:44px;left:38px;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+
+/* ============ 布局 ============ */
+.layout{
+  max-width:var(--container);margin:0 auto;padding:34px 20px 60px;
+  display:grid;grid-template-columns:196px minmax(0,1fr) 268px;gap:26px;
+  align-items:start;
+}
+[id]{scroll-margin-top:calc(var(--bar-h) + var(--header-h) + 16px)}
+
+/* 左侧频道索引 */
+.channels{
+  position:sticky;top:calc(var(--bar-h) + var(--header-h) + 20px);
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 12px;box-shadow:var(--shadow);
+}
+.channels h2{
+  font-size:12px;letter-spacing:2px;color:var(--text-dim);
+  padding:0 8px 10px;border-bottom:1px solid var(--line);margin-bottom:8px;
+}
+.channels ul{display:flex;flex-direction:column;gap:2px}
+.channels a{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--text-soft);transition:.16s;
+}
+.channels a:hover{background:var(--panel-2);color:var(--gold-soft)}
+.channels a .cnt{font-size:11px;color:var(--text-dim)}
+.channels .ch-ico{width:6px;height:6px;border-radius:2px;background:var(--gold);opacity:.7;margin-right:8px;flex:none}
+
+/* 主内容 */
+.main-col{min-width:0;display:flex;flex-direction:column;gap:26px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);
+}
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.panel-head h2{
+  font-size:20px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:10px;
+}
+.panel-head h2::before{
+  content:"";width:4px;height:20px;border-radius:2px;
+  background:linear-gradient(180deg,var(--gold),var(--cyan));
+}
+.panel-head .sub{font-size:12.5px;color:var(--text-dim)}
+.panel-head .more{font-size:12.5px;color:var(--gold);border-bottom:1px dashed rgba(233,185,73,.4);padding-bottom:1px}
+.panel-head .more:hover{color:var(--gold-soft)}
+
+/* 概览 */
+.overview p{font-size:14.5px;color:var(--text-soft);margin-bottom:12px}
+.overview p:last-child{margin-bottom:0}
+.overview strong{color:var(--gold-soft);font-weight:600}
+.overview .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-size:12px;padding:3px 10px;border-radius:999px;
+  background:rgba(83,200,216,.10);color:var(--cyan);border:1px solid rgba(83,200,216,.25);
+}
+.tag.gold{background:rgba(233,185,73,.10);color:var(--gold-soft);border-color:rgba(233,185,73,.3)}
+
+/* 精选卡片 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  overflow:hidden;display:flex;flex-direction:column;transition:.2s;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(233,185,73,.45)}
+.card .cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0d1117}
+.card .cover img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .cover img{transform:scale(1.05)}
+.card .badge{
+  position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;
+  background:rgba(15,18,24,.82);color:var(--gold-soft);padding:2px 8px;border-radius:5px;
+  border:1px solid rgba(233,185,73,.35);backdrop-filter:blur(4px);
+}
+.card .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .body h3{font-size:14.5px;font-weight:700;line-height:1.45;color:#fff}
+.card .body p{font-size:12.5px;color:var(--text-soft);line-height:1.65;flex:1}
+.card .meta{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--text-dim);padding-top:8px;border-top:1px dashed var(--line)}
+.card .meta .hot{color:var(--gold)}
+.card .tags{display:flex;flex-wrap:wrap;gap:5px}
+.card .tags span{font-size:11px;color:var(--text-dim);background:rgba(255,255,255,.04);padding:2px 7px;border-radius:4px}
+
+/* 动态列表 */
+.news-list{display:flex;flex-direction:column}
+.news-item{
+  display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:12px 0;border-bottom:1px dashed var(--line);
+}
+.news-item:last-child{border-bottom:none}
+.news-item .time{font-size:12px;color:var(--cyan);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.news-item .txt b{font-size:14px;color:#fff;font-weight:600;display:block;line-height:1.5}
+.news-item .txt b:hover{color:var(--gold-soft)}
+.news-item .txt span{font-size:12.5px;color:var(--text-dim);display:block}
+.news-item .pill{font-size:11px;color:var(--text-soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat{
+  display:flex;flex-direction:column;gap:4px;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:14px 14px;transition:.18s;
+}
+.cat:hover{border-color:var(--gold);background:#252e3f;transform:translateY(-2px)}
+.cat b{font-size:14px;color:#fff;font-weight:700}
+.cat span{font-size:11.5px;color:var(--text-dim)}
+.cat .n{font-size:11px;color:var(--gold);margin-top:4px}
+
+/* 深度解析 */
+.deep h3{font-size:16px;font-weight:700;color:var(--gold-soft);margin:20px 0 8px;display:flex;align-items:center;gap:8px}
+.deep h3::before{content:"◆";font-size:9px;color:var(--cyan)}
+.deep h3:first-child{margin-top:0}
+.deep p{font-size:14px;color:var(--text-soft);margin-bottom:10px}
+.deep ul{margin:6px 0 14px;display:flex;flex-direction:column;gap:7px}
+.deep li{font-size:13.5px;color:var(--text-soft);padding-left:18px;position:relative}
+.deep li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.deep li b{color:#fff;font-weight:600}
+
+/* 体验路径 */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:16px;position:relative;
+}
+.step .no{
+  font-size:22px;font-weight:900;color:rgba(233,185,73,.25);line-height:1;margin-bottom:8px;
+  letter-spacing:1px;
+}
+.step b{font-size:14px;color:#fff;display:block;margin-bottom:6px}
+.step p{font-size:12.5px;color:var(--text-soft)}
+
+/* FAQ */
+.faq details{
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--panel-2);margin-bottom:10px;overflow:hidden;transition:.2s;
+}
+.faq details[open]{border-color:rgba(233,185,73,.4)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:13px 16px;font-size:14px;font-weight:600;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--gold);font-weight:400;font-size:16px;transition:.2s}
+.faq details[open] summary::after{content:"－"}
+.faq summary:hover{color:var(--gold-soft)}
+.faq .ans{padding:0 16px 15px;font-size:13.5px;color:var(--text-soft);border-top:1px dashed var(--line);padding-top:12px;margin:0 16px 0;padding-left:0;padding-right:0}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comment{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:13px 15px;display:flex;gap:11px;
+}
+.comment .av{
+  width:34px;height:34px;flex:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#161a22;
+  background:linear-gradient(135deg,#f5d98a,#e9b949);
+}
+.comment:nth-child(3n) .av{background:linear-gradient(135deg,#8fe3ee,#53c8d8)}
+.comment:nth-child(4n) .av{background:linear-gradient(135deg,#c9b6f5,#9b7ede)}
+.comment .c-body b{font-size:12.5px;color:var(--gold-soft);font-weight:700;display:block;margin-bottom:3px}
+.comment .c-body b em{font-style:normal;color:var(--text-dim);font-weight:400;font-size:11px;margin-left:6px}
+.comment .c-body p{font-size:12.8px;color:var(--text-soft);line-height:1.6}
+
+/* 资讯 */
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.news-card{
+  display:flex;gap:12px;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:12px;transition:.18s;
+}
+.news-card:hover{border-color:rgba(233,185,73,.4)}
+.news-card img{width:88px;height:66px;object-fit:cover;border-radius:7px;flex:none}
+.news-card .nc h4{font-size:13.5px;color:#fff;font-weight:700;line-height:1.45;margin-bottom:3px}
+.news-card .nc .date{font-size:11px;color:var(--cyan);margin-bottom:3px;display:block}
+.news-card .nc p{font-size:11.8px;color:var(--text-dim);line-height:1.5}
+
+/* 相关推荐 */
+.rel-tags{display:flex;flex-wrap:wrap;gap:9px}
+.rel-tags a{
+  font-size:13px;color:var(--text-soft);padding:7px 14px;border-radius:999px;
+  background:var(--panel-2);border:1px solid var(--line);transition:.18s;
+}
+.rel-tags a:hover{color:var(--gold-soft);border-color:var(--gold);background:#252e3f}
+
+/* 榜单 + 时间线 */
+.split-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.rank-list{counter-reset:rk;display:flex;flex-direction:column;gap:2px}
+.rank-list li{
+  counter-increment:rk;display:flex;align-items:center;gap:12px;
+  padding:9px 4px;border-bottom:1px dashed var(--line);font-size:13.5px;
+}
+.rank-list li:last-child{border-bottom:none}
+.rank-list li::before{
+  content:counter(rk);width:22px;height:22px;flex:none;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:800;color:var(--text-dim);background:var(--panel-2);
+}
+.rank-list li:nth-child(1)::before{background:linear-gradient(135deg,#f5d98a,#e9b949);color:#2a2005}
+.rank-list li:nth-child(2)::before{background:linear-gradient(135deg,#d7dde8,#aab4c6);color:#232a35}
+.rank-list li:nth-child(3)::before{background:linear-gradient(135deg,#e0a87a,#c07d4b);color:#2a1a08}
+.rank-list li b{color:#fff;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-list li .rk-hot{font-size:11.5px;color:var(--gold);white-space:nowrap}
+.timeline{position:relative;padding-left:20px;display:flex;flex-direction:column;gap:16px}
+.timeline::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.timeline .tl-item{position:relative}
+.timeline .tl-item::before{
+  content:"";position:absolute;left:-19px;top:5px;width:9px;height:9px;border-radius:50%;
+  background:var(--panel);border:2px solid var(--gold);
+}
+.timeline .tl-item .d{font-size:11.5px;color:var(--cyan);letter-spacing:.5px}
+.timeline .tl-item b{font-size:13.5px;color:#fff;display:block;font-weight:600}
+.timeline .tl-item p{font-size:12.3px;color:var(--text-dim)}
+
+/* 右侧辅助栏 */
+.side-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.side-panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:17px 16px;box-shadow:var(--shadow);
+}
+.side-panel h2{
+  font-size:14px;font-weight:800;letter-spacing:.5px;margin-bottom:13px;
+  display:flex;align-items:center;gap:8px;color:#fff;
+}
+.side-panel h2::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--gold)}
+.hot-list{display:flex;flex-direction:column;gap:3px}
+.hot-list a{
+  display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:12.8px;
+  color:var(--text-soft);border-bottom:1px dashed rgba(42,51,66,.7);transition:.15s;
+}
+.hot-list a:last-child{border-bottom:none}
+.hot-list a:hover{color:var(--gold-soft)}
+.hot-list .num{
+  font-size:11px;font-weight:800;color:var(--text-dim);width:16px;flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.hot-list a:nth-child(1) .num,.hot-list a:nth-child(2) .num,.hot-list a:nth-child(3) .num{color:var(--gold)}
+.hot-list .hl-txt{min-width:0;line-height:1.45}
+
+.notice-box{
+  border:1px solid rgba(233,185,73,.3);background:rgba(233,185,73,.06);
+  border-radius:var(--radius-sm);padding:13px 14px;font-size:12.5px;color:var(--gold-soft);
+  line-height:1.65;
+}
+.notice-box b{display:block;color:#fff;margin-bottom:4px;font-size:13px}
+.side-tags{display:flex;flex-wrap:wrap;gap:7px}
+.side-tags a{
+  font-size:11.8px;padding:4px 10px;border-radius:6px;background:var(--panel-2);
+  color:var(--text-soft);border:1px solid var(--line);transition:.15s;
+}
+.side-tags a:hover{color:var(--gold-soft);border-color:var(--gold)}
+
+/* 无结果提示 */
+.no-result{
+  display:none;padding:20px;text-align:center;color:var(--text-dim);font-size:13.5px;
+  border:1px dashed var(--line);border-radius:var(--radius-sm);
+}
+
+/* ============ 页尾 ============ */
+.site-footer{
+  border-top:1px solid var(--line);background:linear-gradient(180deg,#12161d,#0c0f14);
+  padding:44px 20px 26px;
+}
+.footer-inner{max-width:var(--container);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.footer-brand .brand{margin-bottom:13px}
+.footer-brand p{font-size:13px;color:var(--text-dim);max-width:280px;line-height:1.75}
+.footer-col h3{font-size:13px;color:#fff;letter-spacing:1px;margin-bottom:13px;font-weight:700}
+.footer-col ul{display:flex;flex-direction:column;gap:8px}
+.footer-col a{font-size:12.8px;color:var(--text-dim);transition:.15s}
+.footer-col a:hover{color:var(--gold-soft)}
+.footer-bottom{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-top:20px;font-size:12px;color:var(--text-dim);line-height:1.8;
+}
+.footer-bottom .links{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ============ 响应式 ============ */
+@media (max-width:1180px){
+  .layout{grid-template-columns:180px minmax(0,1fr) 240px;gap:20px}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1024px){
+  .layout{grid-template-columns:minmax(0,1fr) 260px}
+  .channels{display:none}
+  .main-nav{display:none}
+  .menu-toggle{display:flex}
+  .hero-inner{grid-template-columns:1fr;gap:28px;padding-top:40px}
+  .hero-art{height:250px;order:-1}
+  .hero-art .r1{width:230px;height:230px}
+  .hero-art .r2{width:170px;height:170px}
+  .hero-art .r3{width:120px;height:120px}
+  .split-2{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:740px){
+  :root{--header-h:58px;--bar-h:34px}
+  .layout{grid-template-columns:1fr;padding:22px 14px 40px;gap:20px}
+  .side-col{order:2}
+  .main-col{order:1}
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .comments{grid-template-columns:1fr}
+  .news-grid{grid-template-columns:1fr}
+  .search-box input{width:130px}
+  .search-box input:focus{width:150px}
+  .header-inner{gap:12px;padding:0 14px}
+  .brand-name{font-size:16px;letter-spacing:1px}
+  .brand-mark{width:30px;height:30px}
+  .hero-inner{padding:30px 14px 34px}
+  .hero-stats{gap:20px}
+  .hero-stats .stat b{font-size:19px}
+  .panel{padding:17px 15px}
+  .panel-head h2{font-size:17px}
+  .news-item{grid-template-columns:62px minmax(0,1fr);gap:10px}
+  .news-item .pill{display:none}
+  .footer-top{grid-template-columns:1fr;gap:24px}
+  .header-actions .btn-ghost{display:none}
+}
+@media (max-width:400px){
+  .hero-cta .btn-gold,.hero-cta .btn-ghost{width:100%;text-align:center}
+  .search-box input{width:110px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- ============ 吸顶：公告条 + 页头 ============ -->
+<div class="sticky-wrap">
+  <div class="topbar" id="topbar">
+    <div class="inner">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="msgs">
+        <b>本周新增 12 条副本实录</b><span class="sep">·</span>「深渊回廊·极」第 8 集已上线<span class="sep">·</span>冬季版本前瞻直播 12 月 3 日 20:00 开启
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="圣光二区首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5d98a"/>
+              <stop offset="1" stop-color="#e9b949"/>
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="18" fill="none" stroke="url(#lg)" stroke-width="2"/>
+          <circle cx="20" cy="20" r="11" fill="none" stroke="rgba(83,200,216,.7)" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <path d="M20 8 L23 17 L32 20 L23 23 L20 32 L17 23 L8 20 L17 17 Z" fill="url(#lg)"/>
+        </svg>
+        <span class="brand-name">圣光二区</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主题导航">
+        <a href="#overview">概览</a>
+        <a href="#featured">精选</a>
+        <a href="#updates">动态</a>
+        <a href="#categories">分类</a>
+        <a href="#deep">深度</a>
+        <a href="#guide">指南</a>
+        <a href="#faq">问答</a>
+        <a href="#comments">评论</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="search" id="siteSearch" placeholder="搜索条目 / 类型" aria-label="站内搜索">
+          <span class="ico" aria-hidden="true">⌕</span>
+        </div>
+        <a class="btn-gold" href="#featured">进入专区</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="展开频道菜单" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ============ 首屏 ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">GAME VIDEO COMMUNITY</span>
+      <h1>圣光二区</h1>
+      <p class="hero-lead">
+        以 <strong>副本攻略、职业解说、版本前瞻</strong> 为核心的游戏视频与社区内容品牌。这里汇集可检索的具体条目、时间线动态与玩家实战评论，帮助你在版本更替中快速判断值得投入时间的内容。
+      </p>
+      <div class="hero-cta">
+        <a class="btn-gold" href="#featured">浏览精选条目</a>
+        <a class="btn-ghost" href="#updates">查看本周更新</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>1,286</b><span>已收录条目</span></div>
+        <div class="stat"><b>42</b><span>本周新更新</span></div>
+        <div class="stat"><b>18.6万</b><span>社区讨论</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="ring r1"></span>
+      <span class="ring r2"></span>
+      <span class="ring r3"></span>
+      <span class="orbit-dot od1"></span>
+      <span class="orbit-dot od2"></span>
+      <div class="core">圣光<br>二区</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 主布局：三栏门户 ============ -->
+<div class="layout">
+
+  <!-- 左侧频道索引 -->
+  <aside class="channels" aria-label="频道索引">
+    <h2>频道索引</h2>
+    <ul>
+      <li><a href="#featured"><span><i class="ch-ico"></i>副本实录</span><span class="cnt">186</span></a></li>
+      <li><a href="#featured"><span><i class="ch-ico"></i>职业解说</span><span class="cnt">142</span></a></li>
+      <li><a href="#updates"><span><i class="ch-ico"></i>版本前瞻</span><span class="cnt">78</span></a></li>
+      <li><a href="#categories"><span><i class="ch-ico"></i>PVP 竞技</span><span class="cnt">96</span></a></li>
+      <li><a href="#categories"><span><i class="ch-ico"></i>装备词条</span><span class="cnt">64</span></a></li>
+      <li><a href="#deep"><span><i class="ch-ico"></i>机制拆解</span><span class="cnt">53</span></a></li>
+      <li><a href="#guide"><span><i class="ch-ico"></i>新手入门</span><span class="cnt">41</span></a></li>
+      <li><a href="#comments"><span><i class="ch-ico"></i>玩家评论</span><span class="cnt">2.3万</span></a></li>
+      <li><a href="#news"><span><i class="ch-ico"></i>社区资讯</span><span class="cnt">37</span></a></li>
+      <li><a href="#rank"><span><i class="ch-ico"></i>热度榜单</span><span class="cnt">周更</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- 中间主内容 -->
+  <main class="main-col">
+
+    <!-- 1. 主题领域概览 -->
+    <section class="panel overview" id="overview">
+      <div class="panel-head">
+        <h2>圣光二区内容概览</h2>
+        <span class="sub">领域方向 · 当前看点</span>
+      </div>
+      <p>
+        圣光二区是一个围绕多人副本与职业构筑展开的游戏视频内容阵地。内容方向大致分为四类：<strong>副本实录</strong>（完整通关过程与关键节点复盘）、<strong>职业解说</strong>（单职业的技能循环、配装思路与实战表现）、<strong>版本前瞻</strong>（新机制、新词条与平衡性调整的提前解读）、以及 <strong>PVP 竞技</strong>（对战录像与流派克制分析）。每个方向都对应可检索的具体条目，而非泛泛的综合集锦。
+      </p>
+      <p>
+        当前值得关注的是冬季版本「霜蚀回响」的预热内容：新团本「深渊回廊·极」的机制拆解已更新至第 8 集，四件套词条「霜蚀共鸣」的收益测试进入实测阶段，以及 PVP 赛季「破晓」结算前的冲分录像集中发布。此外，老版本「熔火庭院」的速通纪录本周被刷新至 6 分 42 秒，相关配装讨论热度明显上升。
+      </p>
+      <p>
+        对于第一次接触这个领域的玩家，建议先按职业定位建立整体认知，再进入具体副本条目对照自己的操作节奏。圣光二区的内容组织以「条目可追溯、数据可对照」为原则，方便你在版本更替时快速定位到需要复习的那一段。
+      </p>
+      <div class="tags">
+        <span class="tag gold">深渊回廊·极</span>
+        <span class="tag">霜蚀共鸣四件套</span>
+        <span class="tag">PVP 赛季破晓</span>
+        <span class="tag">熔火庭院速通</span>
+        <span class="tag">职业循环解说</span>
+      </div>
+    </section>
+
+    <!-- 2. 精选内容推荐 -->
+    <section class="panel" id="featured">
+      <div class="panel-head">
+        <h2>精选内容推荐</h2>
+        <a class="more" href="#updates">查看全部更新 →</a>
+      </div>
+      <div class="card-grid" id="featuredGrid">
+
+        <article class="card searchable" data-keywords="深渊回廊 副本 攻略 极 团本">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-dungeon01/400/300" width="400" height="300" loading="lazy" alt="深渊回廊·极团本实录封面">
+            <span class="badge">副本实录</span>
+          </div>
+          <div class="body">
+            <h3>深渊回廊·极 全程实录</h3>
+            <p>从入口布阵到最终阶段，完整记录三号位坦克的拉怪路线与减伤覆盖，重点标注了第二阶段的换位时机。</p>
+            <div class="tags"><span>团本</span><span>坦克视角</span><span>机制复盘</span></div>
+            <div class="meta"><span class="hot">热度 9.6万</span><span>时长 42:18</span></div>
+          </div>
+        </article>
+
+        <article class="card searchable" data-keywords="霜蚀共鸣 词条 装备 收益 测试">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-equip02/400/300" width="400" height="300" loading="lazy" alt="霜蚀共鸣四件套词条测试封面">
+            <span class="badge">装备解析</span>
+          </div>
+          <div class="body">
+            <h3>霜蚀共鸣四件套收益实测</h3>
+            <p>对比三套配装方案在木桩与实战中的伤害曲线，给出触发阈值与堆叠顺序的具体建议。</p>
+            <div class="tags"><span>词条</span><span>伤害测试</span><span>配装</span></div>
+            <div class="meta"><span class="hot">热度 8.2万</span><span>评分 4.8</span></div>
+          </div>
+        </article>
+
+        <article class="card searchable" data-keywords="职业 解说 循环 输出 冰法">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-class03/400/300" width="400" height="300" loading="lazy" alt="霜语法师技能循环解说封面">
+            <span class="badge">职业解说</span>
+          </div>
+          <div class="body">
+            <h3>霜语法师技能循环精讲</h3>
+            <p>拆解三套起手循环的差异，说明在不同急速阈值下如何调整冰锥与寒流的插入顺序。</p>
+            <div class="tags"><span>冰法</span><span>循环</span><span>急速阈值</span></div>
+            <div class="meta"><span class="hot">热度 7.5万</span><span>时长 26:40</span></div>
+          </div>
+        </article>
+
+        <article class="card searchable" data-keywords="PVP 赛季 破晓 竞技 对战 录像">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-pvp04/400/300" width="400" height="300" loading="lazy" alt="PVP赛季破晓对战录像封面">
+            <span class="badge">PVP 竞技</span>
+          </div>
+          <div class="body">
+            <h3>赛季「破晓」高分段对战录像</h3>
+            <p>三段 2400 分以上对局，重点分析双近战阵容对抗远程消耗组合时的切入时机与地形利用。</p>
+            <div class="tags"><span>赛季破晓</span><span>阵容克制</span><span>高分段</span></div>
+            <div class="meta"><span class="hot">热度 6.9万</span><span>评分 4.6</span></div>
+          </div>
+        </article>
+
+        <article class="card searchable" data-keywords="熔火庭院 速通 纪录 路线">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-speed05/400/300" width="400" height="300" loading="lazy" alt="熔火庭院速通纪录封面">
+            <span class="badge">速通纪录</span>
+          </div>
+          <div class="body">
+            <h3>熔火庭院 6 分 42 秒速通</h3>
+            <p>本周刷新的团队速通纪录，逐段标注跳怪路线、爆发药水使用节点与最终 BOSS 的压血节奏。</p>
+            <div class="tags"><span>速通</span><span>跳怪路线</span><span>团队配合</span></div>
+            <div class="meta"><span class="hot">热度 6.4万</span><span>时长 7:02</span></div>
+          </div>
+        </article>
+
+        <article class="card searchable" data-keywords="版本 前瞻 冬季 霜蚀回响 直播">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-preview06/400/300" width="400" height="300" loading="lazy" alt="冬季版本霜蚀回响前瞻封面">
+            <span class="badge">版本前瞻</span>
+          </div>
+          <div class="body">
+            <h3>冬季版本「霜蚀回响」前瞻</h3>
+            <p>基于官方放出的机制说明，梳理新地图的资源点分布与平衡性调整可能带来的流派变化。</p>
+            <div class="tags"><span>霜蚀回响</span><span>新地图</span><span>平衡调整</span></div>
+            <div class="meta"><span class="hot">热度 9.1万</span><span>评分 4.7</span></div>
+          </div>
+        </article>
+
+        <article class="card searchable" data-keywords="新手 入门 开荒 路线 指引">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-newbie07/400/300" width="400" height="300" loading="lazy" alt="新手开荒路线指引封面">
+            <span class="badge">新手入门</span>
+          </div>
+          <div class="body">
+            <h3>新手开荒路线与资源分配</h3>
+            <p>从 1 级到满级的阶段化路线，说明每个阶段优先升级的装备位与不必过早投入的资源类型。</p>
+            <div class="tags"><span>开荒</span><span>资源分配</span><span>阶段路线</span></div>
+            <div class="meta"><span class="hot">热度 5.8万</span><span>时长 18:55</span></div>
+          </div>
+        </article>
+
+        <article class="card searchable" data-keywords="机制 拆解 团本 三阶段 换位">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-mech08/400/300" width="400" height="300" loading="lazy" alt="团本三阶段换位机制拆解封面">
+            <span class="badge">机制拆解</span>
+          </div>
+          <div class="body">
+            <h3>三阶段换位机制图解</h3>
+            <p>用时间轴逐帧拆解场地分割与换位信号，给出四个站位分工的容错区间与常见失误点。</p>
+            <div class="tags"><span>机制</span><span>站位分工</span><span>容错区间</span></div>
+            <div class="meta"><span class="hot">热度 5.2万</span><span>评分 4.9</span></div>
+          </div>
+        </article>
+
+        <article class="card searchable" data-keywords="社区 评论 讨论 热点 话题">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/shenguang-community09/400/300" width="400" height="300" loading="lazy" alt="社区热点讨论话题封面">
+            <span class="badge">社区讨论</span>
+          </div>
+          <div class="body">
+            <h3>本周社区热点话题汇总</h3>
+            <p>整理关于「霜蚀共鸣」是否值得替换现有四件套的讨论，列出支持与反对两方的核心论据。</p>
+            <div class="tags"><span>话题汇总</span><span>配装争议</span><span>玩家观点</span></div>
+            <div class="meta"><span class="hot">热度 4.7万</span><span>评论 386</span></div>
+          </div>
+        </article>
+
+      </div>
+      <div class="no-result" id="noResult">没有找到匹配的条目，试试更短的关键词，例如「副本」「词条」「PVP」。</div>
+    </section>
+
+    <!-- 3. 最新更新 / 动态 -->
+    <section class="panel" id="updates">
+      <div class="panel-head">
+        <h2>最新更新与动态</h2>
+        <span class="sub">本周新增 12 条</span>
+      </div>
+      <ul class="news-list">
+        <li class="news-item"><span class="time">今天 09:20</span><div class="txt"><b>深渊回廊·极 第 8 集上线</b><span>新增最终阶段的分摊站位演示与治疗蓝量管理说明。</span></div><span class="pill">副本实录</span></li>
+        <li class="news-item"><span class="time">昨天 21:10</span><div class="txt"><b>霜蚀共鸣四件套实测数据更新</b><span>补充了在 32% 急速阈值下的触发频率对照表。</span></div><span class="pill">装备解析</span></li>
+        <li class="news-item"><span class="time">昨天 16:45</span><div class="txt"><b>PVP 赛季「破晓」结算预告</b><span>官方公布 12 月 8 日结束，冲分录像集中上线。</span></div><span class="pill">PVP 竞技</span></li>
+        <li class="news-item"><span class="time">11-27 19:30</span><div class="txt"><b>熔火庭院速通纪录刷新</b><span>6 分 42 秒，比原纪录快 11 秒，路线已公开。</span></div><span class="pill">速通纪录</span></li>
+        <li class="news-item"><span class="time">11-27 14:00</span><div class="txt"><b>霜语法师循环精讲补充篇</b><span>新增低急速阶段的替代循环方案。</span></div><span class="pill">职业解说</span></li>
+        <li class="news-item"><span class="time">11-26 20:00</span><div class="txt"><b>冬季版本前瞻直播定档</b><span>12 月 3 日 20:00 开启，将演示新地图实机。</span></div><span class="pill">版本前瞻</span></li>
+        <li class="news-item"><span class="time">11-26 11:20</span><div class="txt"><b>三阶段换位机制图解更新</b><span>修正了第二换位点的容错区间数值。</span></div><span class="pill">机制拆解</span></li>
+        <li class="news-item"><span class="time">11-25 22:05</span><div class="txt"><b>社区配装争议话题置顶</b><span>「霜蚀共鸣」替换讨论已积累 386 条回复。</span></div><span class="pill">社区讨论</span></li>
+        <li class="news-item"><span class="time">11-25 10:00</span><div class="txt"><b>新手开荒路线更新至满级段</b><span>补充了满级后第一周的装备优先级建议。</span></div><span class="pill">新手入门</span></li>
+        <li class="news-item"><span class="time">11-24 18:40</span><div class="txt"><b>PVP 双近战阵容对抗指南</b><span>新增地形利用与切入时机的分段讲解。</span></div><span class="pill">PVP 竞技</span></li>
+      </ul>
+    </section>
+
+    <!-- 4. 分类入口 -->
+    <section class="panel" id="categories">
+      <div class="panel-head">
+        <h2>按分类浏览</h2>
+        <span class="sub">8 个垂类入口</span>
+      </div>
+      <div class="cat-grid">
+        <a class="cat" href="#featured"><b>副本实录</b><span>团本与精英本完整通关</span><span class="n">186 条 →</span></a>
+        <a class="cat" href="#featured"><b>职业解说</b><span>循环、配装与实战表现</span><span class="n">142 条 →</span></a>
+        <a class="cat" href="#updates"><b>版本前瞻</b><span>新机制与平衡性调整</span><span class="n">78 条 →</span></a>
+        <a class="cat" href="#deep"><b>机制拆解</b><span>时间轴与站位分工图解</span><span class="n">53 条 →</span></a>
+        <a class="cat" href="#categories"><b>装备词条</b><span>套装收益与触发阈值</span><span class="n">64 条 →</span></a>
+        <a class="cat" href="#categories"><b>PVP 竞技</b><span>对战录像与阵容克制</span><span class="n">96 条 →</span></a>
+        <a class="cat" href="#guide"><b>新手入门</b><span>开荒路线与资源规划</span><span class="n">41 条 →</span></a>
+        <a class="cat" href="#comments"><b>社区讨论</b><span>玩家观点与话题汇总</span><span class="n">2.3万 →</span></a>
+      </div>
+    </section>
+
+    <!-- 5. 深度解析 -->
+    <section class="panel deep" id="deep">
+      <div class="panel-head">
+        <h2>深度解析：副本流派与配装取舍</h2>
+        <span class="sub">阅读约 6 分钟</span>
+      </div>
+      <p>
+        在圣光二区的副本体系里，流派差异主要体现在资源循环方式与容错区间上，而不是简单的数值高低。同一套「霜蚀共鸣」四件套，在持续输出型职业与爆发型职业上的触发节奏完全不同，这也是社区配装讨论持续升温的原因。
+      </p>
+
+      <h3>持续输出与爆发流派的循环差异</h3>
+      <p>
+        持续输出流派依赖稳定的技能轮转，词条触发频率高但单次收益低；爆发流派则把资源集中在 20 秒左右的窗口期，对触发阈值的敏感度更高。判断自己的流派归属，可以先看主力技能的冷却分布。
+      </p>
+      <ul>
+        <li><b>持续输出：</b>主力技能冷却 ≤ 8 秒，四件套收益稳定，适合长时间战斗。</li>
+        <li><b>爆发流派：</b>存在 30 秒以上的大技能，需配合药水与增伤窗口，词条顺序影响明显。</li>
+        <li><b>混合流派：</b>两套循环交替，实战中依赖对机制节奏的预判。</li>
+      </ul>
+
+      <h3>词条堆叠顺序的实战判断</h3>
+      <p>
+        同样的装备基础，词条堆叠顺序不同，最终伤害曲线可能相差 8%—12%。实测中更推荐先满足急速阈值，再补齐暴击与精通，因为在多数团本机制里，技能空窗期带来的损失比单次暴击波动更难以弥补。
+      </p>
+      <ul>
+        <li>先确认是否达到当前版本的关键急速节点，例如 32% 与 38% 两档。</li>
+        <li>再评估暴击收益是否已经被团队增益覆盖，避免重复堆叠。</li>
+        <li>最后考虑精通与全能的取舍，参考具体副本的机制伤害占比。</li>
+      </ul>
+
+      <h3>速通路线的取舍逻辑</h3>
+      <p>
+        熔火庭院 6 分 42 秒的纪录路线大量使用跳怪与爆发药水，这种路线对团队配合要求极高，但作为学习样本非常有价值。普通团队可以先从分段目标入手：先稳定二阶段，再压缩一阶段的清怪时间，最后处理最终 BOSS 的压血节奏。圣光二区在相关条目里标注了每段的用时基准，方便对照练习。
+      </p>
+    </section>
+
+    <!-- 6. 体验指南 -->
+    <section class="panel" id="guide">
+      <div class="panel-head">
+        <h2>体验指南：内容消费顺序</h2>
+        <span class="sub">先看什么 · 怎么判断</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="no">01</div>
+          <b>先建立职业认知</b>
+          <p>从职业解说条目入手，确认自己主玩的循环类型与关键阈值，再进入副本内容，避免被单一片段误导。</p>
+        </div>
+        <div class="step">
+          <div class="no">02</div>
+          <b>按机制难度筛选</b>
+          <p>同一副本条目会标注机制复杂度与容错区间，优先选择与当前团队进度匹配的段位，而不是直接看最终阶段。</p>
+        </div>
+        <div class="step">
+          <div class="no">03</div>
+          <b>对照数据再投入时间</b>
+          <p>词条与配装内容要看实测数据与测试条件，注意急速阈值与团队增益前提，避免脱离环境直接套用。</p>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-soft);margin-top:16px">
+        判断一个条目是否值得投入时间，可以看三个信号：是否有明确的测试条件说明、是否标注了版本适用范围、以及评论区是否出现具体的实战反馈。这三项齐全的条目，通常可以直接用于练习或配装参考。
+      </p>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="panel faq" id="faq">
+      <div class="panel-head">
+        <h2>常见问题</h2>
+        <span class="sub">围绕具体内容</span>
+      </div>
+
+      <details>
+        <summary>深渊回廊·极和熔火庭院在机制上有什么区别？</summary>
+        <div class="ans">深渊回廊·极更强调换位与场地分割，对站位纪律要求高；熔火庭院则偏向持续清怪与路线压缩，速通更依赖跳怪路线和爆发药水节奏。两者对坦克的减伤覆盖要求也不同。</div>
+      </details>
+
+      <details>
+        <summary>霜蚀共鸣四件套值得替换现有配装吗？</summary>
+        <div class="ans">取决于你的急速阈值和流派。持续输出流派在达到 32% 急速后收益明显；爆发流派则需要评估窗口期是否被词条触发覆盖。建议先看实测条目里的对照表再决定。</div>
+      </details>
+
+      <details>
+        <summary>第一次接触圣光二区的内容，从哪个条目开始看比较好？</summary>
+        <div class="ans">建议先看「新手开荒路线与资源分配」，建立整体节奏认知，再按主玩职业选择对应的职业解说条目，最后进入具体副本实录。</div>
+      </details>
+
+      <details>
+        <summary>PVP 赛季「破晓」的冲分录像一般多久更新一次？</summary>
+        <div class="ans">高分段录像通常在赛季中后期集中更新，结算前两周更新频率最高。当前赛季已进入冲分阶段，双近战阵容的对抗录像更新较密集。</div>
+      </details>
+
+      <details>
+        <summary>副本条目的机制拆解通常包含哪些判断维度？</summary>
+        <div class="ans">主要包括时间轴节点、站位分工、容错区间和常见失误点四个维度。部分条目还会标注治疗蓝量管理与减伤覆盖顺序，方便对照练习。</div>
+      </details>
+
+      <details>
+        <summary>装备词条的收益测试需要看哪些前提条件？</summary>
+        <div class="ans">重点看急速阈值、测试环境（木桩或实战）、团队增益是否开启，以及技能循环是否固定。脱离这些条件直接比较数值，容易得出偏差结论。</div>
+      </details>
+    </section>
+
+    <!-- 8. 用户评论 -->
+    <section class="panel" id="comments">
+      <div class="panel-head">
+        <h2>玩家评论</h2>
+        <span class="sub">近期 16 条</span>
+      </div>
+      <div class="comments">
+
+        <div class="comment"><div class="av">夜</div><div class="c-body"><b>夜航船<em>2 小时前</em></b><p>深渊回廊第 8 集的分摊站位讲得很清楚，我们团照着调了一次，最终阶段稳定多了。</p></div></div>
+        <div class="comment"><div class="av">霜</div><div class="c-body"><b>霜落无声<em>3 小时前</em></b><p>霜蚀共鸣的测试条件写得很细，急速阈值那一段帮我省了不少弯路。</p></div></div>
+        <div class="comment"><div class="av">熔</div><div class="c-body"><b>熔火老玩家<em>5 小时前</em></b><p>6 分 42 秒的路线看着流畅，但普通团真不好复制，建议先看分段目标那部分。</p></div></div>
+        <div class="comment"><div class="av">冰</div><div class="c-body"><b>冰锥不空<em>6 小时前</em></b><p>霜语法师的循环讲得比我自己摸索清楚多了，低急速替代方案也很实用。</p></div></div>
+        <div class="comment"><div class="av">竞</div><div class="c-body"><b>竞技场常客<em>8 小时前</em></b><p>双近战打远程那三段录像质量不错，切入时机确实是最难练的部分。</p></div></div>
+        <div class="comment"><div class="av">新</div><div class="c-body"><b>新手阿岚<em>10 小时前</em></b><p>开荒路线清晰，不过满级后的第一周资源还是有点纠结，希望再展开一点。</p></div></div>
+        <div class="comment"><div class="av">塔</div><div class="c-body"><b>塔下观星<em>12 小时前</em></b><p>三阶段换位图解读得很直观，容错区间标注很有用。</p></div></div>
+        <div class="comment"><div class="av">词</div><div class="c-body"><b>词条收集者<em>14 小时前</em></b><p>配装争议那篇汇总得比较中立，两边的论据都列出来了，看着舒服。</p></div></div>
+        <div class="comment"><div class="av">前</div><div class="c-body"><b>前瞻党<em>16 小时前</em></b><p>冬季版本的机制整理得早，直播前可以先有个预期。</p></div></div>
+        <div class="comment"><div class="av">团</div><div class="c-body"><b>团本指挥<em>18 小时前</em></b><p>减伤覆盖那一段如果能再标一下时间轴就更好了，整体还是很有参考价值。</p></div></div>
+        <div class="comment"><div class="av">影</div><div class="c-body"><b>影刃流<em>昨天</em></b><p>PVP 赛季结算前的录像更新很及时，地形利用讲得具体。</p></div></div>
+        <div class="comment"><div class="av">慢</div><div class="c-body"><b>慢速推进<em>昨天</em></b><p>内容偏硬核，新手可能需要一点耐心，但条目结构确实清楚。</p></div></div>
+        <div class="comment"><div class="av">数</div><div class="c-body"><b>数据党小周<em>昨天</em></b><p>词条实测如果能放出完整表格就更好了，现在只能看结论。</p></div></div>
+        <div class="comment"><div class="av">老</div><div class="c-body"><b>老熔火<em>昨天</em></b><p>速通纪录刷新得有点快，上周还是 6 分 53 秒。</p></div></div>
+        <div class="comment"><div class="av">光</div><div class="c-body"><b>光落二区<em>前天</em></b><p>整体节奏偏实用，没有太多废话，适合上班前快速翻一遍。</p></div></div>
+        <div class="comment"><div class="av">猎</div><div class="c-body"><b>远程猎手<em>前天</em></b><p>希望多出一点远程职业在团本里的站位内容，目前偏近战视角。</p></div></div>
+
+      </div>
+    </section>
+
+    <!-- 9. 相关资讯 -->
+    <section class="panel" id="news">
+      <div class="panel-head">
+        <h2>相关资讯</h2>
+        <span class="sub">6 条</span>
+      </div>
+      <div class="news-grid">
+
+        <a class="news-card" href="#deep">
+          <img src="https://picsum.photos/seed/shenguang-news01/600/400" width="600" height="400" loading="lazy" alt="冬季版本霜蚀回响机制公布配图">
+          <div class="nc">
+            <span class="date">2026-11-27</span>
+            <h4>冬季版本「霜蚀回响」机制公布</h4>
+            <p>新地图资源点与团本入口位置同步公开，平衡性调整涉及三个职业。</p>
+          </div>
+        </a>
+
+        <a class="news-card" href="#featured">
+          <img src="https://picsum.photos/seed/shenguang-news02/600/400" width="600" height="400" loading="lazy" alt="熔火庭院速通纪录刷新配图">
+          <div class="nc">
+            <span class="date">2026-11-26</span>
+            <h4>熔火庭院速通纪录刷新至 6 分 42 秒</h4>
+            <p>新路线减少第一阶段两组小怪，团队配合要求进一步提高。</p>
+          </div>
+        </a>
+
+        <a class="news-card" href="#categories">
+          <img src="https://picsum.photos/seed/shenguang-news03/600/400" width="600" height="400" loading="lazy" alt="PVP赛季破晓结算时间公布配图">
+          <div class="nc">
+            <span class="date">2026-11-25</span>
+            <h4>PVP 赛季「破晓」结算时间确定</h4>
+            <p>12 月 8 日结束，冲分录像与阵容分析集中上线。</p>
+          </div>
+        </a>
+
+        <a class="news-card" href="#deep">
+          <img src="https://picsum.photos/seed/shenguang-news04/600/400" width="600" height="400" loading="lazy" alt="霜蚀共鸣套装修正说明配图">
+          <div class="nc">
+            <span class="date">2026-11-24</span>
+            <h4>霜蚀共鸣套装修正说明发布</h4>
+            <p>触发判定条件微调，实测数据需要按新条件重新对照。</p>
+          </div>
+        </a>
+
+        <a class="news-card" href="#guide">
+          <img src="https://picsum.photos/seed/shenguang-news05/600/400" width="600" height="400" loading="lazy" alt="新手开荒路线补充满级段配图">
+          <div class="nc">
+            <span class="date">2026-11-23</span>
+            <h4>新手开荒路线补充满级段内容</h4>
+            <p>新增满级后第一周装备优先级与副本准入顺序建议。</p>
+          </div>
+        </a>
+
+        <a class="news-card" href="#comments">
+          <img src="https://picsum.photos/seed/shenguang-news06/600/400" width="600" height="400" loading="lazy" alt="社区配装争议讨论热度上升配图">
+          <div class="nc">
+            <span class="date">2026-11-22</span>
+            <h4>社区配装争议话题热度上升</h4>
+            <p>围绕四件套替换的讨论已积累 386 条回复，双方论据集中在阈值与窗口期。</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 11. 补充板块：榜单 + 时间线 -->
+    <section class="panel" id="rank">
+      <div class="panel-head">
+        <h2>本周热度榜与条目时间线</h2>
+        <span class="sub">数据示例</span>
+      </div>
+      <div class="split-2">
+
+        <div>
+          <h3 style="font-size:14px;color:var(--gold-soft);margin-bottom:10px;font-weight:700">本周热度榜</h3>
+          <ol class="rank-list">
+            <li><b>深渊回廊·极 全程实录</b><span class="rk-hot">9.6 万</span></li>
+            <li><b>冬季版本「霜蚀回响」前瞻</b><span class="rk-hot">9.1 万</span></li>
+            <li><b>霜蚀共鸣四件套收益实测</b><span class="rk-hot">8.2 万</span></li>
+            <li><b>霜语法师技能循环精讲</b><span class="rk-hot">7.5 万</span></li>
+            <li><b>赛季「破晓」高分段对战录像</b><span class="rk-hot">6.9 万</span></li>
+            <li><b>熔火庭院 6 分 42 秒速通</b><span class="rk-hot">6.4 万</span></li>
+          </ol>
+        </div>
+
+        <div>
+          <h3 style="font-size:14px;color:var(--gold-soft);margin-bottom:10px;font-weight:700">条目时间线</h3>
+          <div class="timeline">
+            <div class="tl-item"><span class="d">11-27</span><b>冬季版本机制公布</b><p>新地图与团本入口位置同步公开。</p></div>
+            <div class="tl-item"><span class="d">11-26</span><b>熔火庭院速通纪录刷新</b><p>6 分 42 秒，路线已公开。</p></div>
+            <div class="tl-item"><span class="d">11-25</span><b>PVP 赛季结算时间确定</b><p>12 月 8 日结束，冲分录像集中上线。</p></div>
+            <div class="tl-item"><span class="d">11-24</span><b>霜蚀共鸣套装修正说明</b><p>触发判定条件微调，需重新对照实测。</p></div>
+            <div class="tl-item"><span class="d">11-22</span><b>配装争议话题置顶</b><p>四件套替换讨论积累 386 条回复。</p></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 10. 相关推荐 -->
+    <section class="panel" id="related">
+      <div class="panel-head">
+        <h2>相关推荐</h2>
+        <span class="sub">延伸方向</span>
+      </div>
+      <div class="rel-tags">
+        <a href="#deep">深渊回廊三阶段图解</a>
+        <a href="#featured">霜蚀共鸣替代配装方案</a>
+        <a href="#guide">满级后第一周资源规划</a>
+        <a href="#categories">双近战阵容克制分析</a>
+        <a href="#deep">急速阈值与循环调整</a>
+        <a href="#featured">熔火庭院跳怪路线拆解</a>
+        <a href="#news">冬季版本平衡性调整解读</a>
+        <a href="#comments">四件套替换争议讨论汇总</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右侧辅助栏 -->
+  <aside class="side-col" aria-label="辅助信息">
+
+    <div class="side-panel">
+      <h2>今日热榜</h2>
+      <div class="hot-list">
+        <a href="#featured"><span class="num">1</span><span class="hl-txt">深渊回廊·极 第 8 集</span></a>
+        <a href="#featured"><span class="num">2</span><span class="hl-txt">霜蚀共鸣四件套实测</span></a>
+        <a href="#updates"><span class="num">3</span><span class="hl-txt">冬季版本前瞻直播</span></a>
+        <a href="#featured"><span class="num">4</span><span class="hl-txt">霜语法师循环精讲</span></a>
+        <a href="#featured"><span class="num">5</span><span class="hl-txt">熔火庭院速通纪录</span></a>
+        <a href="#featured"><span class="num">6</span><span class="hl-txt">赛季「破晓」对战录像</span></a>
+        <a href="#deep"><span class="num">7</span><span class="hl-txt">三阶段换位机制图解</span></a>
+        <a href="#guide"><span class="num">8</span><span class="hl-txt">新手开荒路线</span></a>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <h2>版本提醒</h2>
+      <div class="notice-box">
+        <b>冬季版本「霜蚀回响」</b>
+        12 月 3 日 20:00 前瞻直播，新团本机制与平衡性调整将同步解读。
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <h2>热门标签</h2>
+      <div class="side-tags">
+        <a href="#featured">深渊回廊·极</a>
+        <a href="#featured">霜蚀共鸣</a>
+        <a href="#categories">PVP 赛季破晓</a>
+        <a href="#featured">熔火庭院</a>
+        <a href="#featured">霜语法师</a>
+        <a href="#deep">换位机制</a>
+        <a href="#guide">开荒路线</a>
+        <a href="#deep">急速阈值</a>
+        <a href="#comments">配装争议</a>
+        <a href="#news">版本前瞻</a>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <h2>社区速览</h2>
+      <ul class="hot-list">
+        <li><a href="#comments"><span class="num">·</span><span class="hl-txt">今日新增评论 128 条</span></a></li>
+        <li><a href="#updates"><span class="num">·</span><span class="hl-txt">本周新增条目 12 条</span></a></li>
+        <li><a href="#rank"><span class="num">·</span><span class="hl-txt">热度榜每周一更新</span></a></li>
+        <li><a href="#news"><span class="num">·</span><span class="hl-txt">资讯栏目每日更新</span></a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- ============ 页尾 ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#e9b949" stroke-width="2"/>
+            <circle cx="20" cy="20" r="11" fill="none" stroke="rgba(83,200,216,.7)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <path d="M20 8 L23 17 L32 20 L23 23 L20 32 L17 23 L8 20 L17 17 Z" fill="#e9b949"/>
+          </svg>
+          <span class="brand-name">圣光二区</span>
+        </div>
+        <p>围绕副本、职业与版本内容的游戏视频社区，以可追溯的具体条目与实战数据为核心，服务核心玩家与内容创作者。</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>内容频道</h3>
+        <ul>
+          <li><a href="#featured">副本实录</a></li>
+          <li><a href="#featured">职业解说</a></li>
+          <li><a href="#updates">版本前瞻</a></li>
+          <li><a href="#deep">机制拆解</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>社区互动</h3>
+        <ul>
+          <li><a href="#comments">玩家评论</a></li>
+          <li><a href="#news">相关资讯</a></li>
+          <li><a href="#rank">热度榜单</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#overview">内容概览</a></li>
+          <li><a href="#categories">分类浏览</a></li>
+          <li><a href="#guide">体验指南</a></li>
+          <li><a href="#related">相关推荐</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        © 2026 圣光二区 · 本站内容为品牌示例展示，条目名称与数据均为示例信息。
+      </div>
+      <div class="links">
+        <a href="#overview">内容说明</a>
+        <a href="#faq">使用问答</a>
+        <a href="#comments">社区准则</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- 站内搜索：筛选精选卡片 ---- */
+  var input = document.getElementById('siteSearch');
+  var grid = document.getElementById('featuredGrid');
+  var noResult = document.getElementById('noResult');
+
+  function runSearch(){
+    var q = (input.value || '').trim().toLowerCase();
+    var cards = grid ? grid.querySelectorAll('.searchable') : [];
+    var visible = 0;
+    for (var i = 0; i < cards.length; i++){
+      var card = cards[i];
+      var hay = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent;
+      hay = hay.toLowerCase();
+      var show = q === '' || hay.indexOf(q) !== -1;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    }
+    if (noResult) noResult.style.display = (q !== '' && visible === 0) ? 'block' : 'none';
+  }
+
+  if (input){
+    input.addEventListener('input', runSearch);
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+    });
+  }
+
+  /* ---- 移动端频道菜单：滚动到频道索引 ---- */
+  var toggle = document.getElementById('menuToggle');
+  if (toggle){
+    toggle.addEventListener('click', function(){
+      var ch = document.querySelector('.channels');
+      var expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      if (ch){
+        if (window.innerWidth <= 1024){
+          ch.style.display = ch.style.display === 'block' ? 'none' : 'block';
+          ch.style.position = 'static';
+          if (ch.style.display === 'block'){
+            ch.scrollIntoView({behavior:'smooth', block:'start'});
+          }
+        }
+      }
+    });
+  }
+
+  /* ---- 锚点平滑定位（补偿吸顶高度） ---- */
+  var bar = document.getElementById('topbar');
+  var header = document.querySelector('.site-header');
+  function offsetTop(){
+    var h = (bar ? bar.offsetHeight : 0) + (header ? header.offsetHeight : 0) + 16;
+    return h;
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    var y = target.getBoundingClientRect().top + window.pageYOffset - offsetTop();
+    window.scrollTo({top: y < 0 ? 0 : y, behavior: 'smooth'});
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  });
+
+})();
+</script>
+</body>
+  </html>
